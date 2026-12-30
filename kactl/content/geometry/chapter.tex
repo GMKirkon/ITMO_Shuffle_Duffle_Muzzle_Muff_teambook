@@ -3,12 +3,12 @@
 \section{Geometric primitives}
 	\kactlimport{Point.h}
 	% \kactlimport{lineDistance.h}
-	% \kactlimport{SegDis.h}
-	% \kactlimport{SegInter.h}
+	% \kactlimport{SegDist.h}
+	% \kactlimport{SegmentIntersection.h}
 	% \kactlimport{lineInt.h}
 	% \kactlimport{sideOf.h}
 	% \kactlimport{OnSegment.h}
-	% \kactlimport{linTransf.h}
+	% \kactlimport{linearTransformation.h}
 	% \kactlimport{LineProjectionReflection.h}
 	% \kactlimport{Angle.h}
 
@@ -16,20 +16,17 @@
 	\kactlimport{CircInter.h}
 	\kactlimport{CircleTangents.h}
 	% \kactlimport{CircleLine.h}
-	% \kactlimport{CircPolyInter.h}
+	% \kactlimport{CirclePolygonIntersection.h}
 	% \kactlimport{circumcircle.h}
 	\kactlimport{MinEnclosCirc.h}
 
 \section{Polygons}
 	\subsection{Centroid}
-		$A=\sum_{i=0}^{n-1}(x_i y_{i+1}-x_{i+1} y_i)
-		$C_{x} = \frac{1}{3A} \sum_{i=0}^{n-1}(x_i+x_{i+1})(x_i y_{i+1} - x_{i+1} y_i)$
-		$C_{y} = \frac{1}{3A} \sum_{i=0}^{n-1}(y_i+y_{i+1})(x_i y_{i+1} - x_{i+1} y_i)$
+		$c_i=p_i\times p_{i+1}$, $p_n=p_0$, $0\le i<n$.
+		$C=\frac{\sum_i (p_i+p_{i+1})c_i}{3\sum_i c_i}$.
 
-    \kactlimport{extremeVertex.cpp}
 	\kactlimport{pointPolyDist.cpp}
 	\kactlimport{InsidePolygon.h}
-	% \kactlimport{InsidePolygon.h}
 	% \kactlimport{Area.h}
 	% \kactlimport{PolyCent.h}
 	% \kactlimport{Cut.h}

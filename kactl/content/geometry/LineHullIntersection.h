@@ -4,7 +4,7 @@
  * License: Boost Software License
  * Source: https://github.com/AlCash07/ACTL/blob/master/include/actl/geometry/algorithm/intersect/line_convex_polygon.hpp
  * Description: Line-convex polygon intersection. The polygon must be ccw and have no collinear points.
- * lineHull(line, poly) returns a pair describing the intersection of a line with the polygon:
+ * lineHull(a, b, poly) returns a pair describing the intersection of a line with the polygon:
  *  \begin{itemize*}
  *    \item $(-1, -1)$ if no collision,
  *    \item $(i, -1)$ if touching the corner $i$,
@@ -13,7 +13,7 @@
  *  \end{itemize*}
  *  In the last case, if a corner $i$ is crossed, this is treated as happening on side $(i, i+1)$.
  *  The points are returned in the same order as the line hits the polygon.
- * \texttt{extrVertex} returns the point of a hull with the max projection onto a line.
+ * \texttt{extrVertex} returns an index maximizing $p_i \cdot dir$.
  * Time: O(\log n)
  * Status: stress-tested
  */
@@ -23,6 +23,7 @@
 
 #define cmp(i,j) sgn(dir.perp().cross(poly[(i)%n]-poly[(j)%n]))
 #define extr(i) cmp(i + 1, i) >= 0 && cmp(i, i - 1 + n) < 0
+// Returns i maximizing dot(poly[i], dir).
 template <class P> int extrVertex(vector<P>& poly, P dir) {
 	int n = sz(poly), lo = 0, hi = n;
 	if (extr(0)) return 0;

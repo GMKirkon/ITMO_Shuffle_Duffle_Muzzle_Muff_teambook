@@ -5,6 +5,7 @@
  * Source: My head with inspiration from tinyKACTL
  * Description: Class to handle points in the plane.
  * 	T can be e.g. double or long long. (Avoid int.)
+ *  Use floating-point T for unit(), normal() and rotate().
  * Status: Works fine, used a lot
  */
 #pragma once
