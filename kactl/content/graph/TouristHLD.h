@@ -83,15 +83,11 @@ private:
       order.push_back(v);
       sz[v] = 1;
       for (int id : g[v]) {
-        if (id == pe[v]) {
-          continue;
-        }
+        if (id == pe[v]) { continue; }
         auto &e = edges[id];
         int to = e.from ^ e.to ^ v;
         // well, this is controversial...
-        if (depth[to] != -1) {
-          continue;
-        }
+        if (depth[to] != -1) { continue; }
         depth[to] = depth[v] + 1;
         dist[to] = dist[v] + e.cost;
         pv[to] = v;
@@ -129,9 +125,7 @@ public:
     void dfs_many(const vector<int> &roots) {
       init();
       for (int v : roots) {
-        if (depth[v] == -1) {
-          do_dfs_from(v);
-        }
+        if (depth[v] == -1) { do_dfs_from(v); }
       }
       //    assert((int) order.size() == n);
     }
@@ -221,9 +215,7 @@ private:
       order.push_back(v);
       sz[v] = 1;
       for (int id : g[v]) {
-        if (id == pe[v]) {
-          continue;
-        }
+        if (id == pe[v]) { continue; }
         auto [e_from, e_to, cost] = edges[id];
         int to = e_from ^ e_to ^ v;
         depth[to] = depth[v] + 1;
@@ -250,9 +242,7 @@ public:
       if (pv.empty()) {
         init();
       } else {
-        if (clear_order) {
-          order.clear();
-        }
+        if (clear_order) { order.clear(); }
       }
       do_dfs_from(v);
     }
@@ -260,9 +250,7 @@ public:
     void dfs_all() {
       init();
       for (int v = 0; v < n; v++) {
-        if (depth[v] == -1) {
-          do_dfs_from(v);
-        }
+        if (depth[v] == -1) { do_dfs_from(v); }
       }
       assert((int) order.size() == n);
     }
@@ -302,21 +290,15 @@ public:
           }
           assert((int) order.size() == n);
         }
-        if (tries == 1) {
-          break;
-        }
+        if (tries == 1) { break; }
         for (int i = 0; i < n; ++i) {
-          if (g[i].empty()) {
-            continue;
-          }
+          if (g[i].empty()) { continue; }
           int best = -1, bid = 0;
           for (int j = 0; j < (int) g[i].size(); ++j) {
             int id = g[i][j];
             auto [from, to, cost] = edges[id];
             int v = from ^ to ^ i;
-            if (pv[v] != i) {
-              continue;
-            }
+            if (pv[v] != i) { continue; }
             if (sz[v] > best) {
               best = sz[v];
               bid = j;
@@ -330,27 +312,19 @@ public:
       for (int i = 0; i + 1 < n; ++i) {
         int x = order[i];
         int y = order[i + 1];
-        if (pv[y] == x) {
-          head[y] = head[x];
-        }
+        if (pv[y] == x) { head[y] = head[x]; }
       }
     }
 
-    void build_hld(int v) {
-      build_hld(vector<int>{v});
-    }
+    void build_hld(int v) { build_hld(vector<int>{v}); }
 
-    void build_hld_all() {
-      build_hld(vector<int>());
-    }
+    void build_hld_all() { build_hld(vector<int>()); }
 
     bool apply_on_path(int x, int y, bool with_lca, function<void(int,int,bool)> f) {
       // f(x, y, up): up -- whether this part of the path goes up
       assert(!head.empty());
       int z = lca(x, y);
-      if (z == -1) {
-        return false;
-      }
+      if (z == -1) { return false; }
       {
         int v = x;
         while (v != z) {
@@ -362,9 +336,7 @@ public:
           v = pv[head[v]];
         }
       }
-      if (with_lca) {
-        f(pos[z], pos[z], false);
-      }
+      if (with_lca) { f(pos[z], pos[z], false); }
       {
         int v = y;
         int cnt_visited = 0;
@@ -390,9 +362,7 @@ public:
 
     int go_up(int x, int up) {
       int target = depth[x] - up;
-      if (target < 0) {
-        return -1;
-      }
+      if (target < 0) { return -1; }
       while (depth[head[x]] > target) {
         x = pv[head[x]];
       }
@@ -400,9 +370,7 @@ public:
     }
 
     int lca(int x, int y) {
-      if (root[x] != root[y]) {
-        return -1;
-      }
+      if (root[x] != root[y]) { return -1; }
       for (; head[x] != head[y]; y = pv[head[y]]) {
         if (depth[head[x]] > depth[head[y]]) {
           swap(x, y);

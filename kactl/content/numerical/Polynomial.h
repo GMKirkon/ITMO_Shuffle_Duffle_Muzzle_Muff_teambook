@@ -55,13 +55,11 @@ namespace Polynomial {
 
         void NTT(vector<Mint<MOD>>& a, int n, int on) {
             for (int i = 0; i < n; i++)
-                if (i < R[i])
-                    swap(a[i], a[R[i]]);
+                if (i < R[i]) swap(a[i], a[R[i]]);
             Mint<MOD> wn, u, v;
             for (int i = 1, m = 2; i < n; i = m, m <<= 1) {
                 wn = Mint<MOD>::binpow(g, (MOD - 1) / m);
-                if (on == -1)
-                    wn = 1 / wn;
+                if (on == -1) wn = 1 / wn;
                 for (int j = 0; j < n; j += m) {
                     Mint<MOD> w = 1;
                     for (int k = 0; k < i; k++, w *= wn) {
@@ -73,8 +71,7 @@ namespace Polynomial {
             }
             if (on == -1) {
                 Mint<MOD> k = Mint<MOD>(1) / Mint<MOD>(n);
-                for (int i = 0; i < n; i++)
-                    a[i] = a[i] * k;
+                for (int i = 0; i < n; i++) a[i] = a[i] * k;
             }
         }
 
@@ -91,8 +88,7 @@ namespace Polynomial {
             }
             NTT(A, n, 1);
             NTT(B, n, 1);
-            for (int i = 0; i < n; i++)
-                A[i] *= B[i];
+            for (int i = 0; i < n; i++) A[i] *= B[i];
             NTT(A, n, -1);
             return A;
         }
@@ -118,8 +114,7 @@ namespace Polynomial {
 
     template<typename base>
     vector<base> mul(vector<base> a, base scalar) {
-        for (auto& val : a)
-            val *= scalar;
+        for (auto& val : a) val *= scalar;
         return a;
     }
 
@@ -198,8 +193,7 @@ namespace Polynomial {
 
         for (int sz = 2;; sz *= 2) {
             Q = mul(Q, sub({2}, mul(a, Q, sz)), sz);
-            if (sz >= size)
-                break;
+            if (sz >= size) break;
         }
         Q.resize(size);
         return Q;
@@ -245,8 +239,7 @@ namespace Polynomial {
 
         for (int sz = 2;; sz *= 2) {
             Q = mul(Q, sub(add(a, {1}), ln(Q, sz)), sz);
-            if (sz >= size)
-                break;
+            if (sz >= size) break;
         }
         Q.resize(size);
         return Q;
@@ -257,14 +250,12 @@ namespace Polynomial {
     vector<base> pow(vector<base> a, ll p, int size) {
         int i = 0;
         while (i < a.size()) {
-            if (a[i] != 0)
-                break;
+            if (a[i] != 0) break;
             ++i;
         }
         if (i == a.size()) {
             auto res = vector<base>(size, 0);
-            if (p == 0)
-                res[0] = 1;
+            if (p == 0) res[0] = 1;
             return res;
         }
         a.erase(a.begin(), a.begin() + i);

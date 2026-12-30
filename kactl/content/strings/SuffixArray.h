@@ -14,8 +14,7 @@ struct sparse {
     sparse(const vector<int> &a) {
         int n = a.size();
         int k = 1;
-        while (1 << k <= n)
-            k++;
+        while (1 << k <= n) k++;
         st.resize(k, vector<int>(n));
         st[0] = a;
         for (int i = 1; i < k; i++) {
@@ -38,8 +37,7 @@ struct SuffixArray {
         p.assign(n, 0);
         vector<int> c(n);
         vector<vector<int>> pos(*max_element(s.begin(), s.end()) + 1);
-        for (int i = 0; i < n; i++)
-            pos[s[i]].push_back(i);
+        for (int i = 0; i < n; i++) pos[s[i]].push_back(i);
         int cnt = 0;
         int classes = 0;
         for (int x = 0; x < pos.size(); ++x) {
@@ -76,8 +74,7 @@ struct SuffixArray {
         }
         lcp.assign(n, 0);
         rev_p.assign(n, 0);
-        for (int i = 0; i < n; i++)
-            rev_p[p[i]] = i;
+        for (int i = 0; i < n; i++) rev_p[p[i]] = i;
         int k = 0;
         for (int i = 0; i < n; i++) {
             if (rev_p[i] == n - 1) {
@@ -88,16 +85,14 @@ struct SuffixArray {
             while (i + k < n && j + k < n && s[i + k] == s[j + k])
                 k++;
             lcp[rev_p[i]] = k;
-            if (k > 0)
-                k--;
+            if (k > 0) k--;
         }
         st = sparse(lcp);
     }
     int getLcp(int i, int j) {
         i = rev_p[i];
         j = rev_p[j];
-        if (i > j)
-            swap(i, j);
+        if (i > j) swap(i, j);
         return st.getMin(i, j);
     }
     bool compare(int i, int j) {
