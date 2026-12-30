@@ -5,7 +5,7 @@
  * For inverse and division the denominator must have nonzero
  * constant term. ln returns $\log(a/a_0)$. exp needs $a_0=0$.
  * Usage: Polynomial::pow(a,k,n) // nonnegative k
- * Time: O(n \log n), plus O(\log k) for pow
+ * Time: O(n \log n), plus O(\log k) for pow. Multipoint evaluation takes O(n \log^2 n).
  */
 #pragma once
 #include <cassert>
@@ -121,5 +121,26 @@ P pow(const P& a, ll k, int n) {
 	b = mul(exp(mul(ln(b,m),M(k%md)),m),c);
 	b.insert(b.begin(),s,M(0));
 	return b;
+}
+
+// Returns f(x[i]) in input order. Repeated points are OK.
+P multipoint(P f, P x) {
+	int n = sz(x);
+	if (!n) return {};
+	vector<P> t(2*n);
+	rep(i,0,n) t[n+i] = {1,M(0)-x[i]};
+	for (int i = n-1; i; --i) t[i] = mul(t[2*i],t[2*i+1]);
+	f.resize(max(n,sz(f)));
+	reverse(all(f));
+	t[1] = divide(f,t[1],sz(f));
+	// Multiply by the sibling and keep the child's suffix.
+	rep(i,1,n) {
+		int l = 2*i, r = l+1, m = sz(t[i]);
+		P a = mul(t[i],t[r],m), b = mul(t[i],t[l],m);
+		t[l].assign(a.end()-(sz(t[l])-1),a.end());
+		t[r].assign(b.end()-(sz(t[r])-1),b.end());
+	}
+	rep(i,0,n) x[i] = t[n+i].back();
+	return x;
 }
 }
