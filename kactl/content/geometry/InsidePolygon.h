@@ -30,10 +30,3 @@ int pointInPolygon(const vector<Point<T>>& poly, Point<T> p) {
 	}
 	return inside ? -1 : 1;
 }
-
-template<class T>
-bool inPolygon(const vector<Point<T>>& poly, Point<T> p,
-		bool strict = true) {
-	int r = pointInPolygon(poly, p);
-	return strict ? r == -1 : r <= 0;
-}
