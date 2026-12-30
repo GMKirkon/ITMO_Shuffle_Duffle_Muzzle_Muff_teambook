@@ -2,7 +2,8 @@
  * Author: andreyDagger
  * Date: 2025-08-24
  * License: CC0
- * Description: Given convex polygon p ordered ccw and point z, finds distance from z to p. Assumes that z strictly outside. Requires some trivial geometry functions. Tangent: If p is collinear with a[i],a[i+1], then no guarantee which point returns in tangent. Doesn't work if p=a[i]
+ * Description: Given convex polygon p ordered ccw and point z, finds distance from z to p. Assumes that z strictly outside. Requires some trivial geometry functions.
+   Tangent: If p is collinear with a[i],a[i+1], then no guarantee which point returns in tangent. Doesn't work if p=a[i]
  * Status: tested on https://acm.timus.ru/problem.aspx?space=1&num=2196
  */
 
